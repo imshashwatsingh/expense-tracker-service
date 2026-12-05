@@ -72,6 +72,9 @@ jobs:
       - name: Check generated schema docs
         run: npm run db:docs:check
 
+      - name: Check README changelog
+        run: npm run readme:check
+
       - name: Apply migrations
         run: npm run db:migrate
 

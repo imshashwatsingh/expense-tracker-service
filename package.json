@@ -26,6 +26,8 @@
     "db:check": "drizzle-kit check",
     "db:docs": "tsx scripts/generate-schema-docs.ts && tsx scripts/generate-schema-changelog.ts",
     "db:docs:check": "tsx scripts/generate-schema-docs.ts --check && tsx scripts/generate-schema-changelog.ts --check",
+    "readme:sync": "tsx scripts/sync-readme-changelog.ts",
+    "readme:check": "tsx scripts/sync-readme-changelog.ts --check",
     "prepare": "node scripts/install-husky.js"
   },
   "keywords": [],
