@@ -26,7 +26,6 @@ const config = {
   requireEmailVerification: env.REQUIRE_EMAIL_VERIFICATION && env.EMAIL_PROVIDER !== undefined,
 
   logLevel: env.LOG_LEVEL,
-  apiBaseUrl: env.API_BASE_URL ?? null,
 } as const;
 
 export default config;
