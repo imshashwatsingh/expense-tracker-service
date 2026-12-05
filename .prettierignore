@@ -3,3 +3,8 @@ coverage/
 node_modules/
 package-lock.json
 plans/
+
+# Generated; formatted by their own generators, checked by db:docs:check.
+src/db/migrations/
+docs/SCHEMA.md
+docs/SCHEMA_CHANGELOG.md

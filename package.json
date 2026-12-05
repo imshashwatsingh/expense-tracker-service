@@ -6,7 +6,7 @@
   "type": "module",
   "main": "dist/server.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -18,7 +18,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate && npm run db:docs",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:check": "drizzle-kit check",
+    "db:docs": "tsx scripts/generate-schema-docs.ts && tsx scripts/generate-schema-changelog.ts",
+    "db:docs:check": "tsx scripts/generate-schema-docs.ts --check && tsx scripts/generate-schema-changelog.ts --check",
+    "prepare": "husky"
   },
   "keywords": [],
   "license": "MIT",

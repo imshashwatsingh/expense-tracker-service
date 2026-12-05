@@ -11,4 +11,13 @@ const getHealth = (_req: Request, res: Response, next: NextFunction): void => {
   }
 };
 
-export { getHealth };
+const getReady = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const result = await healthService.checkReady();
+    ApiResponse.ok(res, 'Service is ready', result);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { getHealth, getReady };

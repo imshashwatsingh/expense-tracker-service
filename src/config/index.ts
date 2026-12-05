@@ -1,32 +1,31 @@
-import 'dotenv/config';
-
-const DEFAULT_PORT = 3000;
-
-const parsePort = (value: string | undefined): number => {
-  if (value === undefined || value === '') {
-    return DEFAULT_PORT;
-  }
-
-  const port = Number(value);
-
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error(`Invalid PORT "${value}": expected an integer between 1 and 65535`);
-  }
-
-  return port;
-};
-
-const parseOrigins = (value: string | undefined): string[] =>
-  (value ?? '')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+import { env } from './env.js';
 
 const config = {
-  nodeEnv: process.env.NODE_ENV ?? 'development',
-  isProduction: process.env.NODE_ENV === 'production',
-  port: parsePort(process.env.PORT),
-  corsOrigins: parseOrigins(process.env.CORS_ORIGINS),
+  nodeEnv: env.NODE_ENV,
+  isProduction: env.NODE_ENV === 'production',
+  isTest: env.NODE_ENV === 'test',
+  port: env.PORT,
+
+  databaseUrl: env.DATABASE_URL,
+  databaseUrlUnpooled: env.DATABASE_URL_UNPOOLED ?? env.DATABASE_URL,
+  dbSsl: env.DB_SSL,
+
+  jwtAccessSecret: env.JWT_ACCESS_SECRET,
+  jwtRefreshSecret: env.JWT_REFRESH_SECRET,
+  jwtAccessExpiresIn: env.JWT_ACCESS_EXPIRES_IN,
+  jwtRefreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
+
+  googleClientIds: env.GOOGLE_CLIENT_IDS,
+  corsOrigins: env.CORS_ORIGINS,
+
+  emailProvider: env.EMAIL_PROVIDER ?? null,
+  emailFrom: env.EMAIL_FROM ?? null,
+  resendApiKey: env.RESEND_API_KEY ?? null,
+  smtpUrl: env.SMTP_URL ?? null,
+  otpSecret: env.OTP_SECRET ?? null,
+  requireEmailVerification: env.REQUIRE_EMAIL_VERIFICATION && env.EMAIL_PROVIDER !== undefined,
+
+  logLevel: env.LOG_LEVEL,
 } as const;
 
 export default config;
