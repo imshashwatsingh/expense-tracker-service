@@ -22,7 +22,7 @@ const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
     {
       err: error,
       method: req.method,
-      path: req.originalUrl,
+      path: req.path,
     },
     'Unhandled error',
   );

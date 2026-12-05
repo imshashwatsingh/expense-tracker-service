@@ -253,27 +253,27 @@ pre-commit hook regenerates them when schema files change.
 
 ## Scripts
 
-| Script                  | What it does                                   |
-| ----------------------- | ---------------------------------------------- |
-| `npm run dev`           | Start the API with watch mode                  |
-| `npm run build`         | Compile TypeScript to `dist`                   |
-| `npm start`             | Run the compiled server                        |
-| `npm run typecheck`     | Type-check without emitting                    |
-| `npm run lint`          | ESLint with zero warnings                      |
-| `npm run lint:fix`      | ESLint autofix                                 |
-| `npm run format`        | Prettier write                                 |
-| `npm run format:check`  | Prettier check                                 |
-| `npm test`              | Vitest run                                     |
-| `npm run test:watch`    | Vitest watch mode                              |
-| `npm run db:generate`   | Generate a migration, then regenerate docs     |
-| `npm run db:migrate`    | Apply pending migrations over the direct URL   |
-| `npm run db:check`      | Check migration consistency                    |
-| `npm run db:docs`       | Regenerate schema docs                         |
-| `npm run db:docs:check` | Fail if schema docs drift                      |
-| `npm run db:push`       | Throwaway experiments only, never real data    |
-| `npm run db:studio`     | Open Drizzle Studio                            |
-| `npm run readme:sync`   | Copy `changelog/CHANGELOG.md` into this README |
-| `npm run readme:check`  | Fail if the README changelog is stale          |
+| Script                  | What it does                                     |
+| ----------------------- | ------------------------------------------------ |
+| `npm run dev`           | Start the API with watch mode                    |
+| `npm run build`         | Compile TypeScript to `dist`                     |
+| `npm start`             | Run the compiled server                          |
+| `npm run typecheck`     | Type-check without emitting                      |
+| `npm run lint`          | ESLint with zero warnings                        |
+| `npm run lint:fix`      | ESLint autofix                                   |
+| `npm run format`        | Prettier write                                   |
+| `npm run format:check`  | Prettier check                                   |
+| `npm test`              | Vitest run                                       |
+| `npm run test:watch`    | Vitest watch mode                                |
+| `npm run db:generate`   | Generate a migration, then regenerate docs       |
+| `npm run db:migrate`    | Apply pending migrations over the direct URL     |
+| `npm run db:check`      | Check migration consistency                      |
+| `npm run db:docs`       | Regenerate schema docs                           |
+| `npm run db:docs:check` | Fail if schema docs drift                        |
+| `npm run db:push`       | Throwaway experiments only, never real data      |
+| `npm run db:studio`     | Open Drizzle Studio                              |
+| `npm run readme:sync`   | Sync changelog into a collapsible README section |
+| `npm run readme:check`  | Fail if the README changelog is stale            |
 
 ## Testing
 
@@ -363,9 +363,12 @@ patterns, is documented in
 
 The full history is maintained in
 [`changelog/CHANGELOG.md`](changelog/CHANGELOG.md) and mirrored below by
-`npm run readme:sync`. Scroll down for older entries.
+`npm run readme:sync`. Expand the section below to view it.
 
 <!-- changelog:start -->
+
+<details>
+<summary>Full changelog</summary>
 
 All notable changes to this project are recorded here. The same history is
 rendered inside [`README.md`](../README.md) by `npm run readme:sync`; this file
@@ -373,6 +376,16 @@ is the source of truth.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Entries are ordered newest first.
+
+## 2026-12-05 — Logger sanitization and compact README changelog
+
+### Changed
+
+- Request logs omit host/process identifiers, exclude URL query strings, and
+  sanitize client-supplied request IDs and sensitive fields.
+- The synced changelog is rendered inside a collapsed, GitHub-supported
+  `<details>` section to keep the README compact while retaining the full
+  changelog in the README.
 
 ## 2026-12-05 — Logging hardening, Vercel/Husky fix and docs workflow
 
@@ -470,5 +483,7 @@ Entries are ordered newest first.
 - Vitest and Supertest smoke tests for `/health` and unknown routes.
 - `dev`, `build`, `start`, `typecheck`, `lint`, `format`, and `test` scripts.
 - Project documentation plan kept under `plans/`.
+
+</details>
 
 <!-- changelog:end -->
