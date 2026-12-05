@@ -92,6 +92,7 @@ Responses always use one of these shapes:
 ```bash
 git clone https://github.com/imshashwatsingh/expense-tracker-service.git
 cd expense-tracker-service
+
 npm ci
 cp .env.example .env
 ```
