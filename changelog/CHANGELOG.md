@@ -7,6 +7,13 @@ is the source of truth.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Entries are ordered newest first.
 
+## 2026-12-05 — Remove HTTP request IDs
+
+### Changed
+
+- Removed `x-request-id` generation, response headers, and request-log fields.
+  Authorization Bearer handling is unchanged.
+
 ## 2026-12-05 — Logger sanitization and compact README changelog
 
 ### Changed
