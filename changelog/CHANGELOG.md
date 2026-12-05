@@ -7,6 +7,16 @@ is the source of truth.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Entries are ordered newest first.
 
+## 2026-12-05 — Logger sanitization and compact README changelog
+
+### Changed
+
+- Request logs omit host/process identifiers, exclude URL query strings, and
+  sanitize client-supplied request IDs and sensitive fields.
+- The synced changelog is rendered inside a collapsed, GitHub-supported
+  `<details>` section to keep the README compact while retaining the full
+  changelog in the README.
+
 ## 2026-12-05 — Logging hardening, Vercel/Husky fix and docs workflow
 
 ### Fixed

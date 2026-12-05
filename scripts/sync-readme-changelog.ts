@@ -22,7 +22,7 @@ const main = async (): Promise<void> => {
   }
 
   const body = changelog.replace(/^# Changelog\s*\n+/, '').trimEnd();
-  const next = `${readme.slice(0, startIndex + START_MARKER.length)}\n\n${body}\n\n${readme.slice(endIndex)}`;
+  const next = `${readme.slice(0, startIndex + START_MARKER.length)}\n\n<details>\n<summary>Full changelog</summary>\n\n${body}\n\n</details>\n\n${readme.slice(endIndex)}`;
 
   if (checkOnly) {
     if (next !== readme) {
