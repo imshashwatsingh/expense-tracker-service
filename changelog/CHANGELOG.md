@@ -7,6 +7,27 @@ is the source of truth.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Entries are ordered newest first.
 
+## 2026-12-05 — Logging hardening, Vercel/Husky fix and docs workflow
+
+### Fixed
+
+- Console email adapter no longer logs recipient/subject/body (PII); it logs a
+  non-PII message instead, reducing risk of leaking OTPs or email content in logs.
+- Vercel install no longer runs Husky via `prepare` in CI/production installs by
+  using a guarded `scripts/install-husky.js` (skips when `CI`/`VERCEL` is set or
+  no `.git`).
+
+### Added
+
+- Project skill `changelog-readme` to require updating `changelog/CHANGELOG.md`
+  and `README.md` after finishing code changes (with guidance on when README is
+  unchanged).
+
+### Changed
+
+- `package.json` `prepare` script now invokes `node scripts/install-husky.js`
+  instead of `husky` directly.
+
 ## 2026-12-05 — Authentication, Neon database and CI/CD
 
 ### Added
