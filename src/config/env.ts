@@ -41,7 +41,6 @@ const envSchema = z
     LOG_LEVEL: z
       .enum(['trace', 'debug', 'info', 'warn', 'error', 'fatal', 'silent'])
       .default('info'),
-    API_BASE_URL: z.string().url().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.EMAIL_PROVIDER && !env.EMAIL_FROM) {
