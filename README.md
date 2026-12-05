@@ -101,6 +101,7 @@ Fill `.env` with the Neon `dev` branch URLs and your secrets, then:
 
 ```bash
 npm run db:migrate
+
 npm run dev
 ```
 
