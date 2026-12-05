@@ -51,7 +51,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: latest
           cache: npm
 
       - name: Install dependencies
@@ -111,7 +111,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: latest
           cache: npm
 
       # NODE_ENV=production makes npm ci skip devDependencies, but tsx (dev) runs the migrations.
@@ -138,7 +138,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: latest
           cache: npm
 
       - name: Install dependencies

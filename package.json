@@ -6,7 +6,7 @@
   "type": "module",
   "main": "dist/server.js",
   "engines": {
-    "node": "22.x"
+    "node": "*"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
