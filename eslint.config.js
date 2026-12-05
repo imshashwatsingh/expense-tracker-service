@@ -36,6 +36,10 @@ export default defineConfig(
         project: false,
         projectService: false,
       },
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+      },
     },
   },
   prettier,
